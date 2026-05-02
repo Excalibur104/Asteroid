@@ -26,6 +26,7 @@ def main():
 
         screen.fill("black") #fill screen with black "Background colour"
 
+        player.update(dt)
         player.draw(screen) # draws player model
 
         pygame.display.flip() #refresh screen
