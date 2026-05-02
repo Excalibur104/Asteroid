@@ -15,7 +15,12 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+  
 
     while True:
         log_state()
@@ -26,8 +31,9 @@ def main():
 
         screen.fill("black") #fill screen with black "Background colour"
 
-        player.update(dt)
-        player.draw(screen) # draws player model
+        updatable.update(dt)
+        for thing in drawable:
+            thing.draw(screen) # draws drawable things (models)
 
         pygame.display.flip() #refresh screen
 
