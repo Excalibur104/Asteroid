@@ -11,4 +11,5 @@ wheels/
 
 #files
 game_state.jsonl
+game_events.jsonl
 game_edit_after_course.txt
